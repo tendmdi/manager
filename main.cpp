@@ -10,8 +10,17 @@ protected:
 
 
     Employee(string n) : name(n) {
-    count++;
-}
+        count++;
+    }
+
+    virtual double calculateSalary() const = 0;
+
+    virtual void getInfo() const {
+        cout << "Name: " << name << endl;
+    }
+
+
+
 };
 
 int Employee::count = 0;
