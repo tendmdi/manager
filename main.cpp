@@ -42,11 +42,15 @@ public:
         cout << "Base: " << baseSalary 
              << " Exp: " << experience << endl;
     }
+
+public:
+    double getBaseSalary() const { return baseSalary; }
+    int getExperience() const { return experience; }
 };
 
 
 
-class Manager : public SalariedEmployee {
+class Manager : virtual public SalariedEmployee {
 protected:
     int teamSize;
 
@@ -59,7 +63,7 @@ public:
     }
 };
 
-class Developer : public SalariedEmployee {
+class Developer : virtual public SalariedEmployee {
 protected:
     int projects;
 
@@ -73,9 +77,39 @@ public:
 };
 
 class TeamLead : public Manager, public Developer {
+public:
+    TeamLead(string n, double b, int e, int t, int p):              
+          SalariedEmployee(n,b,e),
+          Manager(n,b,e,t),
+          Developer(n,b,e,p) {}
+
+
+    double calculateSalary() const override {
+        return getBaseSalary()+ getExperience()*100+ teamSize*200+ projects*300;
 };
 
 int main() {
     vector<Employee*> staff;
+
+    staff.push_back(new Manager("Ivan",1000,5,3));
+    staff.push_back(new Developer("Anna",1200,3,4));
+    staff.push_back(new TeamLead("Oleg",1500,6,5,2));
+
+    double sum = 0;
+
+    for(auto e : staff) {
+        e->getInfo();
+        double s = e->calculateSalary();
+        cout << "Salary: " << s << endl;
+        sum += s;
+    }
+
+    cout << "Employees: " << Employee::getCount() << endl;
+    cout << "Average: " << sum / staff.size() << endl;
+
+    for(auto e : staff)
+        delete e;
+
     return 0;
-}
+    }
+};
