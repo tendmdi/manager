@@ -24,9 +24,12 @@ protected:
     static int getCount() {
         return count;
     }
-
-
-
 };
 
 int Employee::count = 0;
+
+class SalariedEmployee : public Employee {
+protected:
+    double baseSalary;
+    int experience;
+};
