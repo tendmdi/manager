@@ -33,3 +33,22 @@ protected:
     double baseSalary;
     int experience;
 };
+
+
+
+class Manager : public SalariedEmployee {
+protected:
+    int teamSize;
+};
+
+class Developer : public SalariedEmployee {
+protected:
+    int projects;
+};
+
+class TeamLead : public Manager, public Developer {
+};
+
+int main() {
+    return 0;
+}
