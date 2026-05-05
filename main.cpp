@@ -13,10 +13,16 @@ protected:
         count++;
     }
 
+    virtual ~Employee() {}
+
     virtual double calculateSalary() const = 0;
 
     virtual void getInfo() const {
         cout << "Name: " << name << endl;
+    }
+
+    static int getCount() {
+        return count;
     }
 
 
