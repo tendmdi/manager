@@ -2,11 +2,16 @@
 #include <vector>
 #include <string>
 using namespace std;
-
-class Employee {
+/// @brief абстрактный класс сотрудник
+class Employee { 
 protected:
-    string name;
+    string name;//имя сотрудника
     static int count;
+
+
+    Employee(string n) : name(n) {
+    count++;
+}
 };
 
 int Employee::count = 0;
