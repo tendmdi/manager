@@ -62,6 +62,14 @@ public:
 class Developer : public SalariedEmployee {
 protected:
     int projects;
+
+public:
+    Developer(string n, double b, int e, int p)
+        : SalariedEmployee(n,b,e), projects(p) {}
+
+    double calculateSalary() const override {
+        return baseSalary + experience*100 + projects*300;
+    }
 };
 
 class TeamLead : public Manager, public Developer {
