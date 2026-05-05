@@ -8,7 +8,7 @@ protected:
     string name;//имя сотрудника
     static int count;
 
-
+public:
     Employee(string n) : name(n) {
         count++;
     }
@@ -32,6 +32,16 @@ class SalariedEmployee : public Employee {
 protected:
     double baseSalary;
     int experience;
+
+public:
+    SalariedEmployee(string n, double b, int e)
+        : Employee(n), baseSalary(b), experience(e) {}
+
+    void getInfo() const override {
+        Employee::getInfo();
+        cout << "Base: " << baseSalary 
+             << " Exp: " << experience << endl;
+    }
 };
 
 
@@ -50,5 +60,6 @@ class TeamLead : public Manager, public Developer {
 };
 
 int main() {
+    vector<Employee*> staff;
     return 0;
 }
