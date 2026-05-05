@@ -6,11 +6,24 @@ using namespace std;
 class Employee { 
 protected:
     string name;//имя сотрудника
-    static int count;
+    static int count;//общее число сотрудников
 
-public:
+public:/// @brief конструктор
     Employee(string n) : name(n) {
-        count++;
+        count++; //увеличиваем при создании обьекта
+    }
+
+    Employee(const Employee& other) {
+        name = other.name;      // копируем имя
+        count++;                // считаем новый объект
+    }
+
+    /// @brief Оператор присваивания
+    Employee& operator=(const Employee& other) {
+        if (this == &other) return *this; // защита от самоприсваивания
+
+        name = other.name;      // копируем данные
+        return *this;
     }
 
     virtual ~Employee() {}
@@ -78,14 +91,17 @@ public:
 
 class TeamLead : public Manager, public Developer {
 public:
-    TeamLead(string n, double b, int e, int t, int p):              
-          SalariedEmployee(n,b,e),
+    TeamLead(string n, double b, int e, int t, int p)
+        : SalariedEmployee(n,b,e),
           Manager(n,b,e,t),
           Developer(n,b,e,p) {}
 
-
     double calculateSalary() const override {
-        return getBaseSalary()+ getExperience()*100+ teamSize*200+ projects*300;
+        return getBaseSalary()
+             + getExperience()*100
+             + teamSize*200
+             + projects*300;
+    }
 };
 
 int main() {
@@ -111,5 +127,4 @@ int main() {
         delete e;
 
     return 0;
-    }
-};
+}
